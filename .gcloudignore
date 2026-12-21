@@ -1,0 +1,12 @@
+# What `gcloud run deploy --source .` leaves out of the upload.
+# Without this file gcloud uses .gitignore, which leaves out ff3.smc: the
+# service needs the ROM in its image (it is never committed to git).
+.git
+.gitignore
+.gitmodules
+.env
+service_keys/
+__pycache__/
+*.pyc
+.pytest_cache/
+README.md

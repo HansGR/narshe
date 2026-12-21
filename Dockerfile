@@ -23,7 +23,11 @@ COPY . ./
 
 # Install git and xdelta3, clear the empty submodule placeholder, and force-clone the engine
 RUN apt-get update && apt-get install -y git xdelta3
-RUN rm -rf WorldsCollide && git clone https://github.com/ff6wc/WorldsCollide.git WorldsCollide
+# Which WorldsCollide the service rolls with (this fork: the final boss test branch).
+# Override with: docker build --build-arg WC_REPO=... --build-arg WC_BRANCH=...
+ARG WC_REPO=https://github.com/HansGR/WorldsCollide.git
+ARG WC_BRANCH=final-boss
+RUN rm -rf WorldsCollide && git clone --depth 1 --branch "$WC_BRANCH" "$WC_REPO" WorldsCollide
 # Record the cloned commit; served by /api/wc and logged with each seed
 RUN git -C WorldsCollide rev-parse HEAD > WorldsCollide/.wc_commit
 
