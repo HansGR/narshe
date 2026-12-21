@@ -22,11 +22,17 @@ import api.presets
 import api.seedlist
 
 application = Flask(__name__)
+# Sites allowed to call this API from a browser. CORS_EXTRA_ORIGINS adds more
+# without a code change: a comma-separated list of origins, e.g.
+# "https://my-site.vercel.app,https://my-other-site.example"
+import os
+_extra_origins = [origin.strip().rstrip("/") for origin in os.getenv("CORS_EXTRA_ORIGINS", "").split(",") if origin.strip()]
 CORS(application, origins=[
     "https://ff6worldscollide.com", "https://dev.ff6worldscollide.com",
     re.compile(r"^https://.*\.pages\.dev$"),
+    "https://ultima-balance-and-ruin-theta.vercel.app",
     "http://localhost:3000", "http://localhost:8000"
-], expose_headers=["X-Request-ID"])
+] + _extra_origins, expose_headers=["X-Request-ID"])
 
 @application.before_request
 def set_request_id():
